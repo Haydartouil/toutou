@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>nhebbek</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    margin-bottom:30px;
+}
+
+button{
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#ccc;
+    position:absolute;
+}
+
+.success{
+    background:#0f172a;
+    color:white;
+}
+
+.firework{
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:red;
+    border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    from{
+        transform:translate(0,0);
+        opacity:1;
+    }
+    to{
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <div style="font-size:60px;">🧸</div>
+    <h1>Emjeed tnajjmi tkouni morti nhar akher ?</h1>
+    <button id="yes">Eyyy ❤️</button>
+    <button id="no">Le 😅</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const body = document.body;
+
+// Make NO run away
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// When YES clicked
+yesBtn.addEventListener("click", () => {
+    body.classList.add("success");
+    document.getElementById("main").innerHTML = `
+        <div style="font-size:60px;">🧸</div>
+        <h1>weeeeeeeeeeee!! 🥰💕</h1>
+    `;
+
+    createFireworks();
+});
+
+// Fireworks function
+function createFireworks(){
+    for(let i=0;i<100;i++){
+        const fire = document.createElement("div");
+        fire.classList.add("firework");
+        fire.style.left = window.innerWidth/2 + "px";
+        fire.style.top = window.innerHeight/2 + "px";
+
+        const x = (Math.random() - 0.5) * 600 + "px";
+        const y = (Math.random() - 0.5) * 600 + "px";
+        fire.style.setProperty('--x', x);
+        fire.style.setProperty('--y', y);
+
+        document.body.appendChild(fire);
+
+        setTimeout(()=> fire.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
